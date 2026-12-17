@@ -62,8 +62,8 @@ npm run dev
 
 From `backend/`:
 
-- `npm run rag:cleanup:orphans`
-- `npm run rag:backfill:page-ranges`
+- `npm run rag:cleanup-orphans`
+- `npm run rag:backfill-pages`
 
 Run these when repairing inconsistent RAG file/vector metadata.
 

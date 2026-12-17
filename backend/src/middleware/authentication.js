@@ -4,10 +4,6 @@ import { safeExecute } from "../../db/config.js";
 
 const JWT_SECRET = process.env.JWT_SECRET;
 
-const isUnknownColumnError = (error) =>
-  error?.code === "ER_BAD_FIELD_ERROR" ||
-  /Unknown column/i.test(error?.message || "");
-
 if (!JWT_SECRET) {
   throw new Error("JWT_SECRET environment variable is required");
 }
@@ -23,27 +19,14 @@ export const authenticateUser = async (req, res, next) => {
 
   try {
     const payload = jwt.verify(token, JWT_SECRET);
-    let rows;
 
-    try {
-      rows = await safeExecute(
-        `SELECT user_id, first_name, last_name, role, account_status, suspended_until, token_version
-         FROM users WHERE user_id = ? LIMIT 1`,
-        [payload.id],
-      );
-    } catch (error) {
-      if (!isUnknownColumnError(error)) {
-        throw error;
-      }
-
-      rows = await safeExecute(
-        `SELECT user_id, first_name, last_name, role
-         FROM users WHERE user_id = ? LIMIT 1`,
-        [payload.id],
-      );
-    }
-
-    const [currentUser] = rows;
+    // No fallback for older schemas: if these columns are missing, fail loudly
+    // rather than silently skipping the ban, suspension and revocation checks.
+    const [currentUser] = await safeExecute(
+      `SELECT user_id, first_name, last_name, role, account_status, suspended_until, token_version
+       FROM users WHERE user_id = ? LIMIT 1`,
+      [payload.id],
+    );
 
     if (!currentUser) {
       return next(new UnauthenticatedError("Authentication invalid"));
@@ -51,10 +34,7 @@ export const authenticateUser = async (req, res, next) => {
 
     // A password reset bumps token_version, revoking tokens issued before it.
     // Tokens without a version predate this check and count as version 0.
-    if (
-      currentUser.token_version !== undefined &&
-      Number(payload.tv ?? 0) !== Number(currentUser.token_version ?? 0)
-    ) {
+    if (Number(payload.tv ?? 0) !== Number(currentUser.token_version ?? 0)) {
       return next(new UnauthenticatedError("Authentication invalid"));
     }
 

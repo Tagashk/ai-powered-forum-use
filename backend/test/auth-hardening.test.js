@@ -105,3 +105,26 @@ test("verification email escapes HTML in the first name", async () => {
   assert.ok(!sent.htmlContent.includes('<a href="https://evil.example">'));
   assert.ok(sent.htmlContent.includes("&lt;a href=&quot;https://evil.example"));
 });
+
+test("a schema missing auth columns fails loudly instead of skipping checks", async () => {
+  const calls = [];
+  db.execute = async (sql) => {
+    calls.push(sql);
+    const error = new Error("Unknown column 'account_status' in 'field list'");
+    error.code = "ER_BAD_FIELD_ERROR";
+    throw error;
+  };
+  const req = {
+    headers: {
+      authorization: `Bearer ${jwt.sign({ id: 7, tv: 0 }, process.env.JWT_SECRET)}`,
+    },
+  };
+  let nextArg;
+  await authenticateUser(req, {}, (arg) => {
+    nextArg = arg;
+  });
+
+  assert.equal(nextArg?.code, "ER_BAD_FIELD_ERROR");
+  assert.equal(req.user, undefined);
+  assert.equal(calls.length, 1, "must not retry with a reduced query");
+});

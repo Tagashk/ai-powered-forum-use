@@ -5,8 +5,8 @@
   "main": "index.js",
   "scripts": {
     "free-port": "sh -c 'pids=$(lsof -ti tcp:3777); if [ -n \"$pids\" ]; then kill -9 $pids; fi'",
-    "dev": "npm run free-port && nodemon index.js",
-    "start": "npm run free-port && node index.js",
+    "dev": "nodemon index.js",
+    "start": "node index.js",
     "test": "node --test",
     "test:mysql": "MESSAGING_MYSQL_TESTS=1 ANALYTICS_MYSQL_TESTS=1 REPUTATION_MYSQL_TESTS=1 node --test",
     "check": "node --check index.js && find src scripts db -name '*.js' -exec node --check {} +",

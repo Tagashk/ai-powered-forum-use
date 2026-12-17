@@ -36,7 +36,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      # The backend currently ignores its lockfile; install from package.json.
-      - run: npm install --no-audit --no-fund
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      # Install the exact versions pinned in the committed lockfile.
+      - run: npm ci --no-audit --no-fund
       - run: npm run check
       - run: npm run test:mysql

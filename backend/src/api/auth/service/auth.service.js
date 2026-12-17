@@ -24,10 +24,6 @@ if (!JWT_SECRET) {
 
 const normalizeEmail = (email) => email.trim().toLowerCase();
 
-const isUnknownColumnError = (error) =>
-  error?.code === "ER_BAD_FIELD_ERROR" ||
-  /Unknown column/i.test(error?.message || "");
-
 /**
  * Checks if a user exists by email.
  *
@@ -118,23 +114,13 @@ export const registerService = async ({
  */
 export const loginService = async ({ email, password }) => {
   const normalizedEmail = normalizeEmail(email);
-  let rows;
 
-  try {
-    rows = await safeExecute(
-      "SELECT user_id, first_name, last_name, email, password_hash, role, account_status, suspended_until, token_version FROM users WHERE email = ? LIMIT 1",
-      [normalizedEmail],
-    );
-  } catch (error) {
-    if (!isUnknownColumnError(error)) {
-      throw error;
-    }
-
-    rows = await safeExecute(
-      "SELECT user_id, first_name, last_name, email, password_hash, role FROM users WHERE email = ? LIMIT 1",
-      [normalizedEmail],
-    );
-  }
+  // No fallback for older schemas: missing columns must fail loudly instead of
+  // letting banned or suspended accounts log in.
+  const rows = await safeExecute(
+    "SELECT user_id, first_name, last_name, email, password_hash, role, account_status, suspended_until, token_version FROM users WHERE email = ? LIMIT 1",
+    [normalizedEmail],
+  );
 
   if (rows.length === 0) {
     throw new UnauthenticatedError("Invalid email or password");
@@ -200,25 +186,11 @@ export const loginService = async ({ email, password }) => {
  * @throws {UnauthenticatedError} If the user is not found.
  */
 export const getCurrentUserService = async (userId) => {
-  let rows;
-
-  try {
-    rows = await safeExecute(
-      `SELECT user_id, first_name, last_name, email, role, account_status, suspended_until
-       FROM users WHERE user_id = ? LIMIT 1`,
-      [userId],
-    );
-  } catch (error) {
-    if (!isUnknownColumnError(error)) {
-      throw error;
-    }
-
-    rows = await safeExecute(
-      `SELECT user_id, first_name, last_name, email, role
-       FROM users WHERE user_id = ? LIMIT 1`,
-      [userId],
-    );
-  }
+  const rows = await safeExecute(
+    `SELECT user_id, first_name, last_name, email, role, account_status, suspended_until
+     FROM users WHERE user_id = ? LIMIT 1`,
+    [userId],
+  );
 
   if (!rows.length) throw new UnauthenticatedError("Authentication invalid");
 
