@@ -2,17 +2,32 @@ import dotenv from "dotenv";
 dotenv.config();
 import mysql from "mysql2/promise";
 
+const LOOPBACK_HOSTS = new Set(["localhost", "127.0.0.1", "::1"]);
+
+export const isLoopbackHost = (host) =>
+  LOOPBACK_HOSTS.has(String(host ?? "").trim().toLowerCase());
+
+export const databaseOptions = (env = process.env) => {
+  const host = env.DB_HOST || "localhost";
+  return {
+    host,
+    user: env.DB_USER || "root",
+    password: env.DB_PASS || "",
+    database: env.DB_NAME || "evangadi_forum",
+    port: env.DB_PORT || 3306,
+    waitForConnections: true,
+    connectionLimit: 10,
+    queueLimit: 0,
+    // MySQL 8's default caching_sha2_password login needs the server's RSA
+    // key on unencrypted connections, which mysql2 3.26+ refuses to fetch
+    // because a network attacker could swap it. On the same machine there is
+    // no network path to attack, so allow it there and nowhere else.
+    allowPublicKeyRetrieval: isLoopbackHost(host),
+  };
+};
+
 // Database connection pool
-export const db = mysql.createPool({
-  host: process.env.DB_HOST || "localhost",
-  user: process.env.DB_USER || "root",
-  password: process.env.DB_PASS || "",
-  database: process.env.DB_NAME || "evangadi_forum",
-  port: process.env.DB_PORT || 3306,
-  waitForConnections: true,
-  connectionLimit: 10,
-  queueLimit: 0,
-});
+export const db = mysql.createPool(databaseOptions());
 
 const ensureParams = (params) => {
   if (params === undefined || params === null) {

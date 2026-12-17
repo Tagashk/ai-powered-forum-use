@@ -27,7 +27,16 @@ export const mysqlTestOptions = (env = process.env) => {
       "Unsafe MySQL test configuration: use a local dedicated *_test database and a separate non-root account",
     );
   }
-  return { host, port: Number(port), user, password, database };
+  // The host is validated as loopback above, so fetching MySQL 8's login key
+  // cannot be intercepted on a network (see databaseOptions in db/config.js).
+  return {
+    host,
+    port: Number(port),
+    user,
+    password,
+    database,
+    allowPublicKeyRetrieval: true,
+  };
 };
 
 export const createTestConnection = () =>

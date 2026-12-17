@@ -29,3 +29,25 @@ test("MySQL integration configuration fails closed for missing or unsafe setting
       /TEST_DB|Unsafe/,
     );
 });
+
+test("database login key retrieval is allowed only for same-machine hosts", async () => {
+  const { databaseOptions, isLoopbackHost } = await import("../db/config.js");
+
+  for (const host of ["localhost", "127.0.0.1", "::1", " LOCALHOST "]) {
+    assert.equal(isLoopbackHost(host), true, host);
+  }
+  for (const host of ["db.example.com", "10.0.0.5", "srv123.hstgr.io", "", undefined]) {
+    assert.equal(isLoopbackHost(host), false, String(host));
+  }
+
+  assert.equal(
+    databaseOptions({ DB_HOST: "127.0.0.1" }).allowPublicKeyRetrieval,
+    true,
+  );
+  assert.equal(
+    databaseOptions({ DB_HOST: "db.example.com" }).allowPublicKeyRetrieval,
+    false,
+  );
+  assert.equal(databaseOptions({}).allowPublicKeyRetrieval, true);
+  assert.equal(mysqlTestOptions(safe).allowPublicKeyRetrieval, true);
+});
