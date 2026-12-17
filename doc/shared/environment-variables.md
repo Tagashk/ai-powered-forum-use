@@ -17,7 +17,7 @@ Common variables (verify exact names in code/config files):
 - `JWT_SECRET`: JWT signing secret
 - `JWT_EXPIRES_IN`: token expiration window
 - `GEMINI_API_KEY`: API key for Gemini services
-- `UPLOAD_ROOT` or equivalent: filesystem root for uploaded files
+- `AVATAR_UPLOAD_DIR`, `RAG_UPLOAD_DIR`: folders for uploaded avatars and RAG PDFs (absolute, or relative to `backend/`; defaults `uploads/avatars` and `uploads/rag`). On hosts that replace the app folder on every deploy, point them outside it.
 - `CLIENT_URL`: comma-separated exact HTTP(S) frontend origins for CORS, for example `http://127.0.0.1:5173,http://localhost:5173`. Entries must be serialized origins without paths, trailing slashes, credentials, query strings, fragments, or wildcards. When unset or blank, development (including an unset `NODE_ENV`) defaults to both local origins; every other mode, including production, requires an explicit nonempty valid list and fails on startup otherwise.
 - `FRONTEND_URL`: frontend base URL used for email links; independent of `CLIENT_URL`.
 - `TEST_DB_HOST`, `TEST_DB_PORT`, `TEST_DB_USER`, `TEST_DB_PASS`, `TEST_DB_NAME`: explicit test-only MySQL connection settings. The test database name must end in `_test`; the host must be local and the user must be separate and non-root.

@@ -3,8 +3,17 @@ import path from "node:path";
 import multer from "multer";
 import { fileURLToPath } from "node:url";
 
-const moduleDirectory = path.dirname(fileURLToPath(import.meta.url));
-export const uploadRoot = path.resolve(moduleDirectory, "../../../uploads/rag");
+const BACKEND_ROOT = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "../../..",
+);
+
+// RAG_UPLOAD_DIR may be absolute or relative to backend/. Point it outside the
+// deployed code on hosts that replace the app folder on every deploy.
+export const uploadRoot = path.resolve(
+  BACKEND_ROOT,
+  process.env.RAG_UPLOAD_DIR?.trim() || "uploads/rag",
+);
 
 fs.mkdirSync(uploadRoot, { recursive: true });
 

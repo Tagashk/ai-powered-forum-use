@@ -55,11 +55,16 @@ app.use("/api", mainRouter);
 
 app.use(errorHandler);
 
+// Local development only: a second `npm run dev` just reports the running
+// server. Hosting platforms must see the app's first and only listen() call,
+// and a busy port there is a real failure.
+const isDevelopment =
+  !process.env.NODE_ENV || process.env.NODE_ENV === "development";
+
 // Start server
 const startServer = async () => {
   try {
-    const portAvailable = await isPortAvailable(port);
-    if (!portAvailable) {
+    if (isDevelopment && !(await isPortAvailable(port))) {
       console.log(`Server already running on http://localhost:${port}`);
       process.exit(0);
     }
@@ -70,12 +75,13 @@ const startServer = async () => {
     console.log("Database connection established successfully.");
     connection.release();
 
-    server = app.listen(port, () => {
-      console.log(`Server running on port http://localhost:${port}`);
+    // Express 5 also calls this on failure; errors are handled below.
+    server = app.listen(port, (err) => {
+      if (!err) console.log(`Server running on port http://localhost:${port}`);
     });
 
     server.on("error", (err) => {
-      if (err.code === "EADDRINUSE") {
+      if (err.code === "EADDRINUSE" && isDevelopment) {
         console.log(`Server already running on http://localhost:${port}`);
         process.exit(0);
       }
