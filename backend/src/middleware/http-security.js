@@ -34,7 +34,7 @@ export const clientOrigins = (env = process.env) => {
   });
 };
 
-// Number of reverse proxies in front of the app (Railway: 1). Express then
+// Number of reverse proxies in front of the app (Hostinger: 1). Express then
 // takes req.ip from X-Forwarded-For, so per-IP rate limits see real clients
 // instead of the proxy. Unset means no proxy is trusted.
 export const trustProxyHops = (env = process.env) => {

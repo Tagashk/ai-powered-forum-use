@@ -82,4 +82,3 @@ doc/                     Architecture, API contracts and setup guides
 - [Environment variables](doc/shared/environment-variables.md)
 - [Setup guide](doc/shared/setup-guide.md)
 - [Deploying to Hostinger](doc/deployment-hostinger.md)
-- [Deploying to Railway and Vercel](doc/deployment.md)
