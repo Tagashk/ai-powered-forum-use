@@ -1,0 +1,359 @@
+.page {
+  min-height: 100%;
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 20px;
+}
+.sidebarPanel,
+.workspace {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+.sidebarPanel {
+  padding: 16px;
+  height: fit-content;
+}
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 22px 12px;
+  border: 1px dashed #f97316;
+  border-radius: 10px;
+  color: #475569;
+  text-align: center;
+}
+.dropzone strong {
+  color: #1e293b;
+}
+.dropzone span {
+  font-size: 12px;
+}
+.dropzone button {
+  border: 0;
+  border-radius: 7px;
+  padding: 9px 12px;
+  background: #f97316;
+  color: white;
+  font-weight: 700;
+}
+.documentList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+.documentItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 11px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #334155;
+  text-align: left;
+}
+.documentItem span {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.documentItem strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 190px;
+}
+.documentItem small {
+  color: #94a3b8;
+  text-transform: capitalize;
+}
+.documentItem.selected {
+  border-color: #fed7aa;
+  background: #fff7ed;
+  color: #c2410c;
+}
+.workspace {
+  min-width: 0;
+  overflow: hidden;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  border-bottom: 1px solid #eee;
+}
+.header p {
+  color: #94a3b8;
+  font-size: 12px;
+}
+.header h1 {
+  font-size: 20px;
+}
+.deleteButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #fecaca;
+  border-radius: 7px;
+  padding: 8px 10px;
+  background: #fff;
+  color: #b91c1c;
+}
+.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 10px 20px 0;
+  border-bottom: 1px solid #eee;
+}
+.tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 10px 12px;
+  background: transparent;
+  color: #64748b;
+}
+.tabs .activeTab {
+  border-bottom-color: #f97316;
+  color: #c2410c;
+}
+.queryForm {
+  display: flex;
+  gap: 8px;
+  padding: 16px 20px 0;
+}
+.queryForm input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 11px 12px;
+}
+.queryForm input:focus {
+  border-color: #f97316;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.12);
+}
+.queryForm button {
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  background: #f97316;
+  color: white;
+  font-weight: 700;
+}
+.resultPanel {
+  min-height: 320px;
+  padding: 20px;
+}
+.resultPanel h2 {
+  margin-bottom: 12px;
+}
+.resultPanel p {
+  line-height: 1.7;
+}
+.sources {
+  margin-top: 18px;
+}
+.sources details {
+  border-top: 1px solid #eee;
+  padding: 10px 0;
+}
+.sources summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.sources p {
+  margin-top: 8px;
+  color: #64748b;
+  font-size: 14px;
+}
+.resultCard {
+  border: 1px solid #eee;
+  border-radius: 8px;
+  padding: 14px;
+  margin-bottom: 10px;
+}
+.resultCard span {
+  color: #c2410c;
+  font-size: 12px;
+  font-weight: 700;
+}
+.resultCard p {
+  margin-top: 8px;
+  color: #475569;
+}
+.empty {
+  color: #94a3b8;
+}
+.emptyWorkspace {
+  min-height: 520px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+}
+.emptyWorkspace h1 {
+  color: #334155;
+  margin: 10px 0 4px;
+}
+.pdfPreview {
+  width: 100%;
+  height: 620px;
+  border: 0;
+}
+.error {
+  grid-column: 1 / -1;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fee2e2;
+  color: #991b1b;
+}
+.documentListHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 34px;
+  padding: 0 2px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.clearFailedButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid #fecaca;
+  border-radius: 7px;
+  padding: 6px 8px;
+  background: #fff;
+  color: #b91c1c;
+  font-size: 11px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.clearFailedButton:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.pendingPanel {
+  margin-top: 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 10px;
+  background: #fafafa;
+}
+.pendingHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  color: #475569;
+  font-size: 12px;
+}
+.pendingHeader span {
+  color: #94a3b8;
+}
+.pendingFile {
+  display: grid;
+  grid-template-columns: 15px minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  border-radius: 7px;
+  padding: 4px 6px;
+  color: #334155;
+  font-size: 12px;
+}
+.pendingFile span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pendingFile button {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #64748b;
+  font-size: 18px;
+  line-height: 20px;
+  cursor: pointer;
+}
+.uploadButton {
+  width: 100%;
+  margin-top: 8px;
+  border: 0;
+  border-radius: 7px;
+  padding: 9px 12px;
+  background: #f97316;
+  color: white;
+  font-weight: 700;
+}
+.uploadButton:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.documentCard {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.documentCard.selected {
+  border-color: #fed7aa;
+  background: #fff7ed;
+}
+.documentCard .documentItem {
+  border: 0;
+  border-radius: 0;
+}
+.documentDeleteButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0 10px 8px 38px;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  padding: 5px 8px;
+  background: #fff;
+  color: #b91c1c;
+  font-size: 11px;
+  cursor: pointer;
+}
+.documentDeleteButton:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+@media (max-width: 900px) {
+  .page {
+    grid-template-columns: 1fr;
+  }
+  .pdfPreview {
+    height: 520px;
+  }
+}
+@media (max-width: 600px) {
+  .tabs {
+    overflow-x: auto;
+  }
+  .tabs button {
+    flex-shrink: 0;
+  }
+  .queryForm {
+    flex-direction: column;
+  }
+}

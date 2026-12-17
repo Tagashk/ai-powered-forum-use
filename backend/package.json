@@ -1,0 +1,39 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "free-port": "sh -c 'pids=$(lsof -ti tcp:3777); if [ -n \"$pids\" ]; then kill -9 $pids; fi'",
+    "dev": "npm run free-port && nodemon index.js",
+    "start": "npm run free-port && node index.js",
+    "test": "node --test",
+    "test:mysql": "MESSAGING_MYSQL_TESTS=1 ANALYTICS_MYSQL_TESTS=1 REPUTATION_MYSQL_TESTS=1 node --test",
+    "check": "node --check index.js && find src scripts db -name '*.js' -exec node --check {} +",
+    "rag:backfill-pages": "node scripts/backfill-rag-page-ranges.js",
+    "rag:cleanup-orphans": "node scripts/cleanup-rag-orphans.js",
+    "rag:cleanup-orphans:delete": "node scripts/cleanup-rag-orphans.js --delete"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@google/genai": "^3.6.1",
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "express-validator": "^7.3.2",
+    "helmet": "^9.0.0",
+    "http-status-codes": "^2.3.0",
+    "joi": "^18.3.2",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.1.1",
+    "mysql2": "^3.18.2",
+    "pdf-parse": "^2.4.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}

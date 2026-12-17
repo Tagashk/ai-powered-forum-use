@@ -1,0 +1,236 @@
+
+.page {
+  min-height: 100vh;
+  padding: 35px 20px;
+  background: #f7f8fa;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.header {
+  margin-bottom: 30px;
+}
+
+.backLink {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: #e66a25;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.header h1 {
+  color: #252525;
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.header p {
+  color: #777;
+  font-size: 15px;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 25px;
+  align-items: start;
+}
+
+.form,
+.coachPanel {
+  background: #fff;
+  padding: 28px;
+  border-radius: 10px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 25px;
+}
+
+.formGroup label {
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.formGroup input,
+.formGroup textarea {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  outline: none;
+  font-size: 15px;
+  font-family: inherit;
+  transition: border-color 0.2s ease;
+}
+
+.formGroup input:focus,
+.formGroup textarea:focus {
+  border-color: #e66a25;
+}
+
+.formGroup textarea {
+  resize: vertical;
+  min-height: 180px;
+}
+
+.formGroup small {
+  margin-top: 8px;
+  color: #888;
+  font-size: 12px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.coachButton,
+.submitButton {
+  padding: 13px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: opacity 0.2s ease;
+}
+
+.coachButton {
+  background: #f0e8ff;
+  color: #7040a0;
+}
+
+.submitButton {
+  background: #e66a25;
+  color: white;
+}
+
+.coachButton:disabled,
+.submitButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.errorMessage,
+.successMessage {
+  padding: 12px 15px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+.errorMessage {
+  background: #fff0f0;
+  color: #c62828;
+  border: 1px solid #ffcaca;
+}
+
+.successMessage {
+  background: #effaf0;
+  color: #25833b;
+  border: 1px solid #c8edce;
+}
+
+.coachPanel {
+  border-top: 4px solid #9164c7;
+}
+
+.coachHeader {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.aiIcon {
+  font-size: 28px;
+}
+
+.coachHeader h2 {
+  font-size: 19px;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.coachHeader p {
+  color: #888;
+  font-size: 13px;
+}
+
+.emptyCoach {
+  padding-top: 20px;
+  color: #666;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.emptyCoach ul,
+.feedback ul {
+  padding-left: 20px;
+  margin-top: 15px;
+}
+
+.emptyCoach li,
+.feedback li {
+  margin-bottom: 12px;
+}
+
+.feedback {
+  padding-top: 20px;
+  color: #555;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.feedback h3 {
+  color: #333;
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.summary {
+  margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+  .content {
+    grid-template-columns: 1fr;
+  }
+
+  .page {
+    padding: 25px 15px;
+  }
+
+  .form,
+  .coachPanel {
+    padding: 20px;
+  }
+
+  .header h1 {
+    font-size: 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  .actions {
+    flex-direction: column;
+  }
+
+  .coachButton,
+  .submitButton {
+    width: 100%;
+  }
+}

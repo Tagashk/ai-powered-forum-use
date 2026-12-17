@@ -1,0 +1,42 @@
+name: Backend tests
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+jobs:
+  mysql-integration:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: ci-root-only-password
+          MYSQL_DATABASE: forum_test
+          MYSQL_USER: forum_test_user
+          MYSQL_PASSWORD: ci-test-only-password
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -u root -pci-root-only-password"
+          --health-interval=10s --health-timeout=5s --health-retries=12
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      JWT_SECRET: ci-test-only-not-a-production-secret
+      TEST_DB_HOST: 127.0.0.1
+      TEST_DB_PORT: 3306
+      TEST_DB_USER: forum_test_user
+      TEST_DB_PASS: ci-test-only-password
+      TEST_DB_NAME: forum_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      # The backend currently ignores its lockfile; install from package.json.
+      - run: npm install --no-audit --no-fund
+      - run: npm run check
+      - run: npm run test:mysql
