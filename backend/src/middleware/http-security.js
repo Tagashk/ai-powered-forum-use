@@ -34,9 +34,26 @@ export const clientOrigins = (env = process.env) => {
   });
 };
 
+// Number of reverse proxies in front of the app (Railway: 1). Express then
+// takes req.ip from X-Forwarded-For, so per-IP rate limits see real clients
+// instead of the proxy. Unset means no proxy is trusted.
+export const trustProxyHops = (env = process.env) => {
+  const raw = env.TRUST_PROXY?.trim();
+  if (!raw) return null;
+  if (!/^\d+$/.test(raw)) {
+    throw new Error(
+      "TRUST_PROXY must be the number of proxy hops in front of the app, e.g. 1",
+    );
+  }
+  return Number(raw);
+};
+
 export const configureHttpMiddleware = (app, env = process.env) => {
   const origins = clientOrigins(env);
   const development = !env.NODE_ENV || env.NODE_ENV === "development";
+
+  const hops = trustProxyHops(env);
+  if (hops !== null) app.set("trust proxy", hops);
 
   app.use(
     helmet({

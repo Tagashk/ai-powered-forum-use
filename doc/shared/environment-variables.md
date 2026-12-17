@@ -8,6 +8,7 @@ Common variables (verify exact names in code/config files):
 
 - `PORT`: backend server port (default: `3777`)
 - `NODE_ENV`: runtime mode (`development`, `production`)
+- `TRUST_PROXY`: number of reverse proxies in front of the backend (set `1` on Railway) so per-IP rate limits see real client addresses; leave unset locally
 - `DB_HOST`: database host
 - `DB_PORT`: database port
 - `DB_USER`: database username

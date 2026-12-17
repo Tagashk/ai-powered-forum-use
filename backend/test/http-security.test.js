@@ -237,3 +237,29 @@ test("both public avatar paths permit cross-origin embedding without broadening 
     assert.equal(response.headers.get("x-content-type-options"), "nosniff");
   }
 });
+
+test("TRUST_PROXY makes req.ip the client address behind a proxy", async () => {
+  const ipFor = async (env) => {
+    const app = express();
+    configureHttpMiddleware(app, env);
+    app.get("/ip", (req, res) => res.json({ ip: req.ip }));
+    const server = createServer(app);
+    await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+    try {
+      const response = await fetch(
+        `http://127.0.0.1:${server.address().port}/ip`,
+        { headers: { "X-Forwarded-For": "203.0.113.7" } },
+      );
+      return (await response.json()).ip;
+    } finally {
+      await new Promise((resolve) => server.close(resolve));
+    }
+  };
+
+  assert.equal(await ipFor({ TRUST_PROXY: "1" }), "203.0.113.7");
+  assert.notEqual(await ipFor({}), "203.0.113.7");
+  assert.throws(
+    () => configureHttpMiddleware(express(), { TRUST_PROXY: "true" }),
+    /TRUST_PROXY must be the number of proxy hops/,
+  );
+});
