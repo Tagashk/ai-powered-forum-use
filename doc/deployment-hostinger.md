@@ -92,6 +92,7 @@ Do this first, because DNS changes can take up to 24 hours.
    | Node version | 24.x (or 22.x) |
    | Build command | `npm run build` |
    | Output directory | `dist` |
+   | Entry file | **leave empty** |
 
 3. **Environment variable:**
 
@@ -102,7 +103,9 @@ Do this first, because DNS changes can take up to 24 hours.
    No trailing slash. Vite builds this value into the site, so **redeploy** whenever you change it.
 4. **Deploy**, then open `https://yourdomain.com`.
 
-Hostinger creates its own `public_html/.htaccess` that serves the built site. **Do not add an `.htaccess` to the project or edit that file**: replacing it makes the whole site return 403.
+The repository includes `frontend/vite-project/public/.htaccess`, which sends every address that isn't a real file to `index.html`. This makes links such as `/verify-email?token=…`, `/reset-password` and page refreshes work.
+
+> **Important:** leave **Entry file** empty for the frontend. With an entry file set, Hostinger treats the site as a Node.js server, publishes nothing to `public_html`, and the site returns 403.
 
 SSL (HTTPS) is installed automatically once the domain points to Hostinger. If HTTPS doesn't work, check hPanel → **Security → SSL**.
 
@@ -133,8 +136,8 @@ On `https://yourdomain.com`:
 | "Failed to connect to the database" in the log | Check `DB_HOST=127.0.0.1` and the **full** prefixed database name and user. |
 | Browser shows a CORS error | `CLIENT_URL` must exactly match the site address, for example `https://yourdomain.com` with no trailing slash. Add the `www` address too if you use it, separated by a comma. |
 | The site loads but every action fails | `VITE_API_BASE_URL` is wrong or missing. Fix it and redeploy the frontend. |
-| Site shows 403 Forbidden | `public_html/.htaccess` was replaced. Delete it in File Manager and click **Redeploy** so Hostinger recreates it. |
-| 404 when refreshing a page such as `/questions/abc` | Ask Hostinger support to enable single-page-app fallback to `index.html` for the site. |
+| Site shows 403 Forbidden and `public_html` is empty | The frontend has an **Entry file** set. Clear it in the build settings and **Redeploy**. |
+| 404 on email links or when refreshing a page such as `/questions/abc` | `public_html/.htaccess` is missing. **Redeploy** the frontend so it is copied from the build. |
 | 503 "too many processes" | The plan's process limit was reached. Restart the apps in hPanel. |
 | Uploads fail or disappear after a deploy | Check that `AVATAR_UPLOAD_DIR` and `RAG_UPLOAD_DIR` use your real `/home/<username>/…` path. |
 | A request stops after about 2 minutes | Hostinger stops requests after 120 seconds; very large PDFs may need to be split. |

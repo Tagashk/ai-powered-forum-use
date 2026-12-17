@@ -1,0 +1,11 @@
+# Single-page app routing for Apache/LiteSpeed hosts (e.g. Hostinger):
+# serve real files as-is and send every other path to index.html so React
+# Router can handle routes like /questions/abc on refresh.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>
