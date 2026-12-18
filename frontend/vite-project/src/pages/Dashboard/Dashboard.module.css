@@ -691,3 +691,15 @@
   cursor: wait;
   opacity: 0.65;
 }
+
+/* Phones: stack the feed title above its filters and let the filters wrap,
+   so the title keeps its width and nothing runs off the card. */
+@media (max-width: 767px) {
+  .feed__header {
+    flex-wrap: wrap;
+    padding: var(--spacing-md);
+  }
+  .feed__tools {
+    flex-wrap: wrap;
+  }
+}

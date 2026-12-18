@@ -132,18 +132,24 @@
   white-space: nowrap;
   clip-path: inset(50%);
 }
+/* Phones: bottom-left corner, clear of the page content up top and of the
+   Assistant button, which sits bottom-right. */
 @media (max-width: 767px) {
   .translator {
     top: auto;
+    right: auto;
     bottom: 0.75rem;
+    left: 0.75rem;
   }
   .error {
     top: auto;
+    right: auto;
     bottom: calc(100% + 0.35rem);
+    left: 0;
   }
 }
 @media (max-width: 480px) {
   .translator {
-    right: 0.5rem;
+    left: 0.5rem;
   }
 }

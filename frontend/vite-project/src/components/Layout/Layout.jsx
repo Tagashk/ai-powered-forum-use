@@ -96,23 +96,15 @@ export default function Layout() {
   const getSubtitle = () => {
     const path = location.pathname;
     if (path === "/dashboard")
-      return t("browse_the_feed_search_by_keyword_or_run_ai_similarity_search");
+      return "Browse the feed, search by keyword, or run an AI similarity search.";
     if (path === "/my-questions")
-      return t(
-        "questions_you_have_posted_open_any_thread_to_read_replies_or_edit_context",
-      );
+      return "Questions you have posted. Open any thread to read replies or edit context.";
     if (path === "/questions/ask")
-      return t(
-        "a_clear_title_and_reproducible_steps_get_faster_more_accurate_answers",
-      );
+      return "A clear title and reproducible steps get faster, more accurate answers.";
     if (path.startsWith("/questions/"))
-      return t(
-        "read_the_thread_review_related_topics_and_reply_with_markdown_if_you_can_help",
-      );
+      return "Read the thread, review related topics, and reply with Markdown if you can help.";
     if (path === "/rag-documents")
-      return t(
-        "private_pdf_library_reader_semantic_search_and_ai_answers_with_citations_per_document",
-      );
+      return "Private PDF library: reader, semantic search, and AI answers with citations per document.";
     if (path === "/saved") return "Your private bookmarks and collections.";
     if (path === "/leaderboard")
       return "Recognizing the developers who make this community better.";
