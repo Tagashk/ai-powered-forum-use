@@ -444,7 +444,7 @@ export default function AdminFull() {
                     <tbody>
                       {pagedRows.map((row) => (
                         <tr key={row.user_id}>
-                          <td>
+                          <td data-label="User">
                             <button
                               className={styles.linkButton}
                               onClick={() => openUserDetail(row)}
@@ -452,8 +452,8 @@ export default function AdminFull() {
                               {row.first_name} {row.last_name}
                             </button>
                           </td>
-                          <td>{row.email}</td>
-                          <td>
+                          <td data-label="Email">{row.email}</td>
+                          <td data-label="Role">
                             <select
                               value={row.role}
                               disabled={row.user_id === user.id}
@@ -466,12 +466,12 @@ export default function AdminFull() {
                               <option value="admin">Admin</option>
                             </select>
                           </td>
-                          <td>
+                          <td data-label="Account">
                             <span className={styles.chip}>
                               {row.account_status || "active"}
                             </span>
                           </td>
-                          <td>
+                          <td data-label="Actions">
                             <div className={styles.actions}>
                               <button
                                 onClick={() => changeAccount(row, "active")}
@@ -699,15 +699,17 @@ export default function AdminFull() {
                     <tbody>
                       {pagedRows.map((row) => (
                         <tr key={row.log_id}>
-                          <td>{new Date(row.created_at).toLocaleString()}</td>
-                          <td>
+                          <td data-label="Time">
+                            {new Date(row.created_at).toLocaleString()}
+                          </td>
+                          <td data-label="Actor">
                             {row.actor_first_name} {row.actor_last_name}
                           </td>
-                          <td>{row.action_type}</td>
-                          <td>
+                          <td data-label="Action">{row.action_type}</td>
+                          <td data-label="Target">
                             {row.target_type} #{row.target_id}
                           </td>
-                          <td>{row.note || "-"}</td>
+                          <td data-label="Note">{row.note || "-"}</td>
                         </tr>
                       ))}
                     </tbody>

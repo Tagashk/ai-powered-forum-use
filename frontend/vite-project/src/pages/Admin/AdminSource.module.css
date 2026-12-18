@@ -332,3 +332,61 @@
     padding: 0.5rem;
   }
 }
+
+/* Phones: count cards two per row, and tables become one card per row with
+   each value labelled, so nothing needs sideways scrolling. */
+@media (max-width: 640px) {
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .metrics button {
+    min-height: 0;
+  }
+  .metrics button strong {
+    font-size: var(--text-2xl);
+  }
+
+  .tableWrap {
+    overflow-x: visible;
+  }
+  .table thead {
+    display: none;
+  }
+  .table,
+  .table tbody,
+  .table tr,
+  .table td {
+    display: block;
+    width: 100%;
+  }
+  .table tr {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .table td,
+  .table td:first-child {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    height: auto;
+    padding: 0.3rem 0;
+    border: 0;
+    text-align: right;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .table td::before {
+    content: attr(data-label);
+    flex-shrink: 0;
+    color: var(--text-tertiary);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-align: left;
+  }
+  .table td .actions {
+    justify-content: flex-end;
+  }
+}

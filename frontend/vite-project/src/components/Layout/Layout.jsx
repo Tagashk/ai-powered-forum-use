@@ -89,6 +89,8 @@ export default function Layout() {
     if (path === "/leaderboard") return "Leaderboard";
     if (path.startsWith("/messages")) return "Messages";
     if (path.startsWith("/users/")) return "Community profile";
+    if (path === "/profile") return "Profile";
+    if (path === "/admin") return "Admin";
     return t("forum");
   };
 
