@@ -535,3 +535,19 @@
   outline-offset: 2px;
   border-radius: var(--radius-sm);
 }
+
+/* Phones: the info panel stacks above the form, so keep only the brand
+   strip there and let the sign-in form show without scrolling. */
+@media (max-width: 767px) {
+  .auth__info {
+    padding: 1.25rem 1.5rem;
+  }
+  .auth__infoHeader {
+    margin-bottom: 0;
+  }
+  .auth__infoDescription,
+  .auth__features,
+  .auth__infoFooter {
+    display: none;
+  }
+}

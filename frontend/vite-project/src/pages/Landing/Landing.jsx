@@ -160,7 +160,6 @@ export default function Landing() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.05 }}
               >
-                A calm place for{" "}
                 <span className={styles.landing__titleAccent}>
                   {t("technicalQA")}
                 </span>

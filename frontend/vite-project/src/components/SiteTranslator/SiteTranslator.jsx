@@ -130,7 +130,8 @@ export default function SiteTranslator() {
   const [selectedLanguage, setSelectedLanguage] = useState(
     () => readLanguage() || "am",
   );
-  const [collapsed, setCollapsed] = useState(Boolean(readLanguage()));
+  // Start as a small pill so the panel never covers page content on load.
+  const [collapsed, setCollapsed] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [retryCount, setRetryCount] = useState(0);
@@ -168,6 +169,11 @@ export default function SiteTranslator() {
   useEffect(() => {
     const measure = () => {
       const narrow = window.matchMedia("(max-width: 767px)").matches;
+      // On small screens the CSS pins the panel to the bottom corner instead.
+      if (narrow) {
+        setAnchorTop(null);
+        return;
+      }
       const header = [...document.querySelectorAll(ANCHOR_SELECTOR)].find(
         (element) => narrow || element.dataset.translatorAnchor !== "mobile",
       );

@@ -132,6 +132,16 @@
   white-space: nowrap;
   clip-path: inset(50%);
 }
+@media (max-width: 767px) {
+  .translator {
+    top: auto;
+    bottom: 0.75rem;
+  }
+  .error {
+    top: auto;
+    bottom: calc(100% + 0.35rem);
+  }
+}
 @media (max-width: 480px) {
   .translator {
     right: 0.5rem;

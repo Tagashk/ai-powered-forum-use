@@ -135,6 +135,34 @@
   flex-shrink: 0;
 }
 
+/* Phones: keep the sticky header to one compact row. The nav links only
+   scroll to sections that sit directly below, so they can go. */
+@media (max-width: 899px) {
+  .landing__headerInner {
+    flex-wrap: nowrap;
+  }
+  .landing__nav {
+    display: none;
+  }
+}
+@media (max-width: 639px) {
+  .landing__headerInner {
+    padding: var(--spacing-sm) var(--spacing-md);
+    gap: var(--spacing-sm);
+  }
+  .landing__brandLine {
+    display: none;
+  }
+  .landing__headerActions {
+    gap: 0;
+  }
+  .landing__headerActions .landing__btnGhost,
+  .landing__headerActions .landing__btnPrimary {
+    padding: var(--spacing-sm);
+    white-space: nowrap;
+  }
+}
+
 /* Buttons */
 .landing__btnPrimary {
   display: inline-flex;
